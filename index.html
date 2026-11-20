@@ -188,6 +188,34 @@ h1{
 .js-anim .head,.js-anim .foot{opacity:0;transform:translateY(10px);transition:opacity .7s ease,transform .7s cubic-bezier(.22,.61,.36,1);}
 .js-anim .head.in,.js-anim .foot.in{opacity:1;transform:none;}
 
+/* ---------- 手机端：放开 560px 下限，整体等比缩小 ----------
+   --m 由「最宽一行在比例 1 时为 939px」反推，保证任何宽度都不换行、不横向滚动；
+   975 = 939 * 1.038，留约 4% 余量。 */
+@media (max-width:559px) and (pointer:coarse){
+  :root{
+    --m:calc((100vw - 16px) / 975);
+    --fs-date:calc(30 * var(--m));
+    --fs-wk:calc(20 * var(--m));
+    --fs-evt:calc(30 * var(--m));
+    --fs-meta:calc(20 * var(--m));
+    --row-h:calc(54 * var(--m));
+    --pad-r:calc(54 * var(--m));
+    --pad-l:calc(6 * var(--m));
+    --col1:calc(84 * var(--m));
+    --col2:calc(44 * var(--m));
+    --tri:calc(26 * var(--m));
+  }
+  body{min-width:0;}
+  .wrap{padding:22px 8px 44px;}
+  .head{margin-bottom:10px;}
+  .sub{margin-bottom:7px;letter-spacing:.14em;}
+  h1{font-size:clamp(18px,calc(100vw * 44 / 750),30px);}
+  .legend{margin-top:11px;gap:7px 12px;}
+  .wk{padding-left:calc(6 * var(--m));}
+  .evt{padding-left:calc(12 * var(--m));}
+  .row.yr{margin-top:12px;}
+}
+
 @media (prefers-reduced-motion:reduce){
   .row,.head,.foot{transition:none !important;opacity:1 !important;transform:none !important;}
 }
