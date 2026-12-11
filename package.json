@@ -1,0 +1,13 @@
+{
+  "name": "calendar",
+  "version": "1.0.0",
+  "description": "Calendar project with Vercel Web Analytics",
+  "private": true,
+  "scripts": {
+    "dev": "echo 'Development server not configured'",
+    "build": "echo 'Build not required for static HTML'"
+  },
+  "dependencies": {
+    "@vercel/analytics": "^2.0.1"
+  }
+}
